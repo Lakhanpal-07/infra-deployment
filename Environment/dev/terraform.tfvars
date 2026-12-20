@@ -1,61 +1,62 @@
 rg_names = {
-  "rg1" = {
-    name     = "rg1"
-    location = "East US"
+  dev-rg = {
+    name     = "dev-rg"
+    location = "centralindia"
   }
 }
 
 vnet_names = {
-  "vnet1" = {
+  vnet1 = {
     name                = "vnet1"
-    location            = "East US"
-    resource_group_name = "rg1"
+    location            = "centralindia"
+    resource_group_name = "dev-rg"
     address_space       = ["10.143.0.0/16"]
   }
 }
 
 subnet_names = {
-  "subnet1" = {
+  subnet1 = {
     name                 = "subnet1"
-    resource_group_name  = "rg1"
+    resource_group_name  = "dev-rg"
     virtual_network_name = "vnet1"
-    address_prefixes     = ["10.143.1.0/22"]
+    address_prefixes     = ["10.143.0.0/22"]
   }
 }
 
 nic_names = {
   "nic1" = {
     name                          = "nic1"
-    location                      = "East US"
-    resource_group_name           = "rg1"
+    location                      = "centralindia"
+    resource_group_name           = "dev-rg"
     ip_configuration_name         = "ipconfig1"
-    subnet_id                     = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/subnet1"
+    subnet_id                     = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/subnet1"
     private_ip_address_allocation = "Dynamic"
-    public_ip_address_id          = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/rg1/providers/Microsoft.Network/publicIPAddresses/publicip1"
+    public_ip_address_id          = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/publicIPAddresses/publicip1"
   }
 }
 
 nic_nsg_association_names = {
   "nic_nsg_association1" = {
-    network_interface_id      = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/rg1/providers/Microsoft.Network/networkInterfaces/nic1"
-    network_security_group_id = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityGroups/nsg1"
+    network_interface_id      = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/networkInterfaces/nic1"
+    network_security_group_id = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/networkSecurityGroups/nsg1"
   }
 }
 
 public_ip_names = {
   "publicip1" = {
     name                = "publicip1"
-    location            = "East US"
-    resource_group_name = "rg1"
-    allocation_method   = "Dynamic"
+    location            = "centralindia"
+    resource_group_name = "dev-rg"
+    allocation_method   = "Static"
+    sku                 = "Standard"
   }
 }
 
 nsg_names = {
   "nsg1" = {
     name                = "nsg1"
-    location            = "East US"
-    resource_group_name = "rg1"
+    location            = "centralindia"
+    resource_group_name = "dev-rg"
   }
 }
 nsg_security_rules = {
@@ -84,16 +85,17 @@ nsg_security_rules = {
 }
 
 virtual_linux_machine_names = {
-  "linux_vm1" = {
-    name                = "linux_vm1"
-    location            = "East US"
-    resource_group_name = "rg1"
-    vm_size             = "Standard_B1s"
-    admin_username      = "azureuser"
-    admin_password      = "P@ssw0rd1234!"
-    image_publisher     = "Canonical"
-    image_offer         = "UbuntuServer"
-    image_sku           = "18.04-LTS"
-    image_version       = "latest"
+  "nic1" = {
+    name                            = "linuxvm1"
+    location                        = "centralindia"
+    resource_group_name             = "dev-rg"
+    vm_size                         = "Standard_B2ats_v2"
+    admin_username                  = "azureuser"
+    admin_password                  = "P@ssw0rd1234!"
+    disable_password_authentication = false
+    image_publisher                 = "Canonical"
+    image_offer                     = "0001-com-ubuntu-server-jammy"
+    image_sku                       = "22_04-lts-gen2"
+    image_version                   = "latest"
   }
 }

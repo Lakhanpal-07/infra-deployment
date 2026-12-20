@@ -4,45 +4,46 @@ module "resource_group" {
 }
 
 module "vnet" {
+  source = "../../Modules/azurerm_virtual_networks"
+  vnets  = var.vnet_names
+
   depends_on = [module.resource_group]
-  source     = "../../Modules/azurerm_virtual_network"
-  vnet_name  = var.vnet_names
 }
 
 module "subnet" {
-  depends_on  = [module.vnet]
-  source      = "../../Modules/azurerm_subnet"
-  subnet_name = var.subnet_names
-}
+  source  = "../../Modules/azurerm_subnets"
+  subnets = var.subnet_names
 
-module "nic" {
-  depends_on                = [module.subnet]
-  source                    = "../../Modules/azurerm_nic"
-  nic_names                 = var.nic_names
-  nic_nsg_association_names = var.nic_nsg_association_names
+  depends_on = [module.vnet]
 }
 
 module "public_ip" {
-  depends_on      = [module.nic]
-  source          = "../../Modules/azurerm_public_ip"
+  source          = "../../Modules/azurerm_public-ip"
   public_ip_names = var.public_ip_names
+
+  depends_on = [module.resource_group]
 }
 
 module "nsg" {
-  depends_on = [module.nic]
-  source     = "../../Modules/azurerm_nsg"
-  nsg_name   = var.nsg_names
+  source            = "../../Modules/azurerm_nsg"
+  nsg_name          = var.nsg_names
   nsg_security_rule = var.nsg_security_rules
+
+  depends_on = [module.resource_group]
 }
 
-module "nsg_association" {
-  depends_on = [module.nic, module.nsg]
-  source     = "../../Modules/azurerm_nsg_association"
+module "nic" {
+  source                    = "../../Modules/azurerm_nic"
+  nic_names                 = var.nic_names
   nic_nsg_association_names = var.nic_nsg_association_names
+
+  depends_on = [module.subnet, module.public_ip, module.nsg]
 }
 
 module "virtual_linux_machine" {
-  depends_on = [module.nic, module.public_ip]
-  source     = "../../Modules/azurerm_virtual_linux_machine"
-  virtual_linux_machine_names = var.virtual_linux_machine_names
+  source        = "../../Modules/azurerm_Linux_Virtual_Machine"
+  linux_vm_name = var.virtual_linux_machine_names
+  nic_names     = var.nic_names
+
+  depends_on = [module.nic]
 }

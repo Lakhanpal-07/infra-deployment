@@ -27,7 +27,7 @@ variable "nsg_name" {
     location            = string
     resource_group_name = string
   }))
-  
+
 }
 
 variable "nsg_security_rule" {
