@@ -27,6 +27,8 @@ resource "azurerm_network_interface_security_group_association" "nic_nsg_associa
   for_each                  = var.nic_nsg_association_names
   network_interface_id      = each.value.network_interface_id
   network_security_group_id = each.value.network_security_group_id
+
+  depends_on = [azurerm_network_interface.nic]
 }
 
 variable "nic_nsg_association_names" {

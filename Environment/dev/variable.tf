@@ -45,6 +45,7 @@ variable "public_ip_names" {
     location            = string
     resource_group_name = string
     allocation_method   = string
+    sku                 = string
   }))
 }
 
@@ -72,16 +73,16 @@ variable "nsg_security_rules" {
 
 variable "virtual_linux_machine_names" {
   type = map(object({
-    name                 = string
-    location             = string
-    resource_group_name  = string
-    network_interface_id = string
-    size                 = string
-    admin_username       = string
-    admin_password       = string
-    publisher            = string
-    offer                = string
-    sku                  = string
-    version              = string
+    name                            = string
+    location                        = string
+    resource_group_name             = string
+    vm_size                         = string
+    admin_username                  = string
+    admin_password                  = string
+    disable_password_authentication = bool
+    image_publisher                 = string
+    image_offer                     = string
+    image_sku                       = string
+    image_version                   = string
   }))
 }
