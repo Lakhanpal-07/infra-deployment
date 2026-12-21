@@ -2,7 +2,8 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/hashicorp/azurerm" {
-  version = "5.16.0"
+  version     = "5.16.0"
+  constraints = "5.16.0"
   hashes = [
     "h1:RCzf0ed43PBpUBIxH6uli0knU0O1dJZa5jYGsT0qy24=",
     "zh:00ce79448baa899f9468bbf1dbf213457f58343337a81e94d5050740ba479aa1",

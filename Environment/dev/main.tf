@@ -40,10 +40,17 @@ module "nic" {
   depends_on = [module.subnet, module.public_ip, module.nsg]
 }
 
-module "virtual_linux_machine" {
-  source        = "../../Modules/azurerm_Linux_Virtual_Machine"
-  linux_vm_name = var.virtual_linux_machine_names
-  nic_names     = var.nic_names
+module "keyvault" {
+  source         = "../../Modules/azurerm_keyvault"
+  keyvault_names = var.keyvault_names
+}
 
-  depends_on = [module.nic]
+module "virtual_linux_machine" {
+  source              = "../../Modules/azurerm_Linux_Virtual_Machine"
+  linux_vm_name       = var.virtual_linux_machine_names
+  nic_names           = var.nic_names
+  keyvault_names      = var.keyvault_names
+  key_vault_vm_access = var.key_vault_vm_access
+
+  depends_on = [module.nic, module.keyvault]
 }

@@ -84,6 +84,24 @@ nsg_security_rules = {
   }
 }
 
+# Key Vault example: replace the placeholders, then uncomment both blocks.
+# keyvault_names = {
+#   app = {
+#     name                = "REPLACE_WITH_GLOBALLY_UNIQUE_VAULT_NAME"
+#     location            = "centralindia"
+#     resource_group_name = "dev-rg"
+#     tenant_id           = "REPLACE_WITH_AZURE_TENANT_ID"
+#     sku_name            = "standard"
+#   }
+# }
+#
+# key_vault_vm_access = {
+#   app_vm = {
+#     key_vault_key = "app"
+#     vm_key        = "nic1"
+#   }
+# }
+
 virtual_linux_machine_names = {
   "nic1" = {
     name                            = "linuxvm1"
@@ -97,5 +115,7 @@ virtual_linux_machine_names = {
     image_offer                     = "0001-com-ubuntu-server-jammy"
     image_sku                       = "22_04-lts-gen2"
     image_version                   = "latest"
+    cache                           = "ReadWrite"
+    storage_account_type            = "Standard_LRS"
   }
 }
