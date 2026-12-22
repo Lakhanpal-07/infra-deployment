@@ -1,6 +1,11 @@
 # Infrastructure deployment
 
 Terraform configuration for Azure infrastructure. The development root module is in `Environment/dev`; reusable resource definitions are in `Modules`.
+# NextOps Dashboard
+
+## 🌿 Git Flow Branching Strategy
+![Git Flow Branching Strategy](images/git-flow-branching.png.jpg)
+
 
 ## Development environment
 
