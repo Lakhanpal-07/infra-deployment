@@ -84,7 +84,6 @@ nsg_security_rules = {
   }
 }
 
-Key Vault example: replace the placeholders, then uncomment both blocks.
 
 keyvault_names = {
   app = {

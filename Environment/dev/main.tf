@@ -45,6 +45,11 @@ module "keyvault" {
   keyvault_names = var.keyvault_names
 }
 
+variable "virtual_linux_machine_names" {
+  description = "Linux virtual machine names and configuration"
+  type        = any
+}
+
 module "virtual_linux_machine" {
   source              = "../../Modules/azurerm_Linux_Virtual_Machine"
   linux_vm_name       = var.virtual_linux_machine_names

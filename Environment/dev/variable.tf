@@ -71,6 +71,26 @@ variable "nsg_security_rules" {
   }))
 }
 
+variable "keyvault_names" {
+  type = map(object({
+    name                = string
+    location            = string
+    resource_group_name = string
+    tenant_id           = string
+    sku_name            = string
+  }))
+  default = {}
+}
+
+variable "key_vault_vm_access" {
+
+  type = map(object({
+    key_vault_key = string
+    vm_key        = string
+  }))
+  default = {}
+}
+
 variable "virtual_linux_machine_names" {
   type = map(object({
     name                            = string
@@ -86,25 +106,9 @@ variable "virtual_linux_machine_names" {
     image_version                   = string
     cache                           = string
     storage_account_type            = string
+    secret_name                     = string
+    password_length                 = number
   }))
 }
 
-variable "keyvault_names" {
-  type = map(object({
-    name                = string
-    location            = string
-    resource_group_name = string
-    tenant_id           = string
-    sku_name            = string
-  }))
-  default = {}
-}
 
-variable "key_vault_vm_access" {
-  description = "Explicit map of VM-to-Key Vault access grants. Keys are stable grant names."
-  type = map(object({
-    key_vault_key = string
-    vm_key        = string
-  }))
-  default = {}
-}
