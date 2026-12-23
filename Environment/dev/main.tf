@@ -41,18 +41,15 @@ module "nic" {
 }
 
 module "keyvault" {
+  depends_on = [ var.rg_names ]
   source         = "../../Modules/azurerm_keyvault"
   keyvault_names = var.keyvault_names
 }
 
-variable "virtual_linux_machine_names" {
-  description = "Linux virtual machine names and configuration"
-  type        = any
-}
 
 module "virtual_linux_machine" {
   source              = "../../Modules/azurerm_Linux_Virtual_Machine"
-  linux_vm_name       = var.virtual_linux_machine_names
+  linux_vm_names      = var.virtual_linux_machine_names
   nic_names           = var.nic_names
   keyvault_names      = var.keyvault_names
   key_vault_vm_access = var.key_vault_vm_access

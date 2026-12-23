@@ -11,8 +11,8 @@ resource "azurerm_role_assignment" "key_vault_secrets_user" {
 
 # Random password generation for Linux VM admin password
 
-resource "azurerm_random_password" "password" {
-  for_each = var.linux_vm_name
+resource "random_password" "password" {
+  for_each = var.linux_vm_names
   length   = each.value.password_length
   special  = true
 }
@@ -20,9 +20,9 @@ resource "azurerm_random_password" "password" {
 # random password is stored in Key Vault as a secret for the Linux VM admin password
 
 resource "azurerm_key_vault_secret" "linux_vm_admin_password" {
-  for_each     = var.linux_vm_name
+  for_each     = var.linux_vm_names
   name         = each.value.secret_name
-  value        = azurerm_random_password.password[each.key].result
+  value        = random_password.password[each.key].result
   key_vault_id = data.azurerm_key_vault.keyvault[each.value.key_vault_key].id
   content_type = "text/plain"
 }
@@ -31,13 +31,13 @@ resource "azurerm_key_vault_secret" "linux_vm_admin_password" {
 # Linux VM resource definition
 
 resource "azurerm_linux_virtual_machine" "linux_vm" {
-  for_each                        = var.linux_vm_name
+  for_each                        = var.linux_vm_names
   name                            = each.value.name
   resource_group_name             = each.value.resource_group_name
   location                        = each.value.location
   size                            = each.value.vm_size
   admin_username                  = each.value.admin_username
-  admin_password                  = data.azurerm_key_vault_secret.linux_vm_admin_password[each.key].value
+  admin_password                  = random_password.password[each.key].result
   disable_password_authentication = each.value.disable_password_authentication
 
   identity {

@@ -92,13 +92,14 @@ variable "key_vault_vm_access" {
 }
 
 variable "virtual_linux_machine_names" {
+  description = "Linux virtual machine names and configuration"
   type = map(object({
     name                            = string
     location                        = string
     resource_group_name             = string
     vm_size                         = string
     admin_username                  = string
-    admin_password                  = string
+    key_vault_key                   = string
     disable_password_authentication = bool
     image_publisher                 = string
     image_offer                     = string

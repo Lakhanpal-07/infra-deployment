@@ -7,7 +7,7 @@ rg_names = {
 
 vnet_names = {
   vnet1 = {
-    name                = "vnet1"
+    name                = "dev-vnet1"
     location            = "centralindia"
     resource_group_name = "dev-rg"
     address_space       = ["10.143.0.0/16"]
@@ -16,9 +16,9 @@ vnet_names = {
 
 subnet_names = {
   subnet1 = {
-    name                 = "subnet1"
+    name                 = "dev-subnet1"
     resource_group_name  = "dev-rg"
-    virtual_network_name = "vnet1"
+    virtual_network_name = "dev-vnet1"
     address_prefixes     = ["10.143.0.0/22"]
   }
 }
@@ -29,16 +29,16 @@ nic_names = {
     location                      = "centralindia"
     resource_group_name           = "dev-rg"
     ip_configuration_name         = "ipconfig1"
-    subnet_id                     = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/subnet1"
+    subnet_id                     = "/subscriptions/fb0159e2-0841-4809-bba6-a6fac22716e4/resourceGroups/dev-rg/providers/Microsoft.Network/virtualNetworks/dev-vnet1/subnets/dev-subnet1"
     private_ip_address_allocation = "Dynamic"
-    public_ip_address_id          = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/publicIPAddresses/publicip1"
+    public_ip_address_id          = "/subscriptions/fb0159e2-0841-4809-bba6-a6fac22716e4/resourceGroups/dev-rg/providers/Microsoft.Network/publicIPAddresses/publicip1"
   }
 }
 
 nic_nsg_association_names = {
   "nic_nsg_association1" = {
-    network_interface_id      = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/networkInterfaces/nic1"
-    network_security_group_id = "/subscriptions/fbeab43d-0bf1-4eb0-9adf-3c307a02d598/resourceGroups/dev-rg/providers/Microsoft.Network/networkSecurityGroups/nsg1"
+    network_interface_id      = "/subscriptions/fb0159e2-0841-4809-bba6-a6fac22716e4/resourceGroups/dev-rg/providers/Microsoft.Network/networkInterfaces/nic1"
+    network_security_group_id = "/subscriptions/fb0159e2-0841-4809-bba6-a6fac22716e4/resourceGroups/dev-rg/providers/Microsoft.Network/networkSecurityGroups/nsg1"
   }
 }
 
@@ -61,7 +61,7 @@ nsg_names = {
 }
 nsg_security_rules = {
   "nsg_rule1" = {
-    name                       = "nsg_rule1"
+    name                       = "Allow_SSH"
     priority                   = 100
     direction                  = "Inbound"
     access                     = "Allow"
@@ -72,7 +72,7 @@ nsg_security_rules = {
     destination_address_prefix = "*"
   }
   "nsg_rule2" = {
-    name                       = "nsg_rule2"
+    name                       = "Allow_HTTP"
     priority                   = 200
     direction                  = "Inbound"
     access                     = "Allow"
@@ -87,10 +87,10 @@ nsg_security_rules = {
 
 keyvault_names = {
   app = {
-    name                = "REPLACE_WITH_GLOBALLY_UNIQUE_VAULT_NAME"
+    name                = "nakusvault"
     location            = "centralindia"
     resource_group_name = "dev-rg"
-    tenant_id           = "REPLACE_WITH_AZURE_TENANT_ID"
+    tenant_id           = "88467de1-61dd-4e1b-848e-d2c5418821d0"
     sku_name            = "standard"
   }
 }
@@ -109,6 +109,7 @@ virtual_linux_machine_names = {
     resource_group_name             = "dev-rg"
     vm_size                         = "Standard_B2ats_v2"
     admin_username                  = "azureuser"
+    key_vault_key                   = "app"
     disable_password_authentication = false
     image_publisher                 = "Canonical"
     image_offer                     = "0001-com-ubuntu-server-jammy"

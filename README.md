@@ -20,7 +20,7 @@ Names, location, network ranges, and VM settings are provided in `Environment/de
 
 ## Using Key Vault from a Linux VM
 
-The VM module enables a system-assigned managed identity and creates `Key Vault Secrets User` role assignments only for entries explicitly listed in `key_vault_vm_access`; it does not make secret values available to Terraform or put them in VM configuration.
+The VM module enables a system-assigned managed identity and creates `Key Vault Secrets User` role assignments only for entries explicitly listed in `key_vault_vm_access`. Those grants are for application secrets accessed at runtime; the generated VM administrator password is separately stored in Key Vault and is also present in Terraform state.
 
 1. Add a vault to `keyvault_names` in `Environment/dev/terraform.tfvars`, using a unique Azure vault name, the same tenant as the subscription, and the intended resource group and location:
 
@@ -76,14 +76,11 @@ For production reliability and security, keep grants scoped to the specific VM a
 
 Authenticate to Azure before running Terraform. The remote state backend must already exist; Terraform does not create it from this configuration.
 
-## Existing configuration issues to resolve before planning
+## Dev VM input requirements
 
-The current dev configuration is not ready to plan or apply:
+Each entry in `Environment/dev/terraform.tfvars` under `virtual_linux_machine_names` must include `key_vault_key` matching a key in `keyvault_names`. The Linux VM module uses that mapping to store and read the generated administrator password from the selected Key Vault. The VM map key must also match a key in `nic_names`, because the module associates each VM with its NIC by map key.
 
-- `Environment/dev/terraform.tfvars` references `module.subnet` and `module.network_security_group`. Variable files accept input values, not references to Terraform modules. Build the VM input in `Environment/dev/main.tf` using the subnet and NSG module outputs, and remove those references from the tfvars file.
-- The VM now uses SSH public-key authentication; replace `REPLACE_WITH_OPENSSH_PUBLIC_KEY` in `Environment/dev/terraform.tfvars` with your OpenSSH public key before planning. If the previous VM password was real or has been committed, rotate it. Terraform state can also contain sensitive values.
-- The SSH rule currently allows connections from any source (`*`). Restrict it to a trusted source CIDR and enable only the access the deployment requires.
-- VM password authentication is disabled. The SSH public key is not a secret; keep its matching private key secure and never put it in Terraform configuration.
+The dev network security rules currently allow SSH from any source (`*`). Restrict the source address to a trusted CIDR before deploying. Terraform state can contain sensitive values, so protect the remote state storage and its access.
 
 ## Commands
 

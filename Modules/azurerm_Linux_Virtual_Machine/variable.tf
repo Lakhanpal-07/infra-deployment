@@ -23,7 +23,7 @@ variable "key_vault_vm_access" {
 }
 
 
-variable "linux_vm_name" {
+variable "linux_vm_names" {
   type = map(object({
     name                            = string
     resource_group_name             = string
