@@ -11,17 +11,6 @@ resource "azurerm_network_interface" "nic" {
     public_ip_address_id          = each.value.public_ip_address_id
   }
 }
-variable "nic_names" {
-  type = map(object({
-    name                          = string
-    location                      = string
-    resource_group_name           = string
-    ip_configuration_name         = string
-    subnet_id                     = string
-    private_ip_address_allocation = string
-    public_ip_address_id          = string
-  }))
-}
 
 resource "azurerm_network_interface_security_group_association" "nic_nsg_association" {
   for_each                  = var.nic_nsg_association_names
@@ -31,9 +20,3 @@ resource "azurerm_network_interface_security_group_association" "nic_nsg_associa
   depends_on = [azurerm_network_interface.nic]
 }
 
-variable "nic_nsg_association_names" {
-  type = map(object({
-    network_interface_id      = string
-    network_security_group_id = string
-  }))
-}

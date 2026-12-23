@@ -1,21 +1,3 @@
-variable "linux_vm_name" {
-  type = map(object({
-    name                            = string
-    resource_group_name             = string
-    location                        = string
-    vm_size                         = string
-    admin_username                  = string
-    admin_password                  = string
-    disable_password_authentication = bool
-    image_publisher                 = string
-    image_offer                     = string
-    image_sku                       = string
-    image_version                   = string
-    cache                          = string
-    storage_account_type            = string
-  }))
-}
-
 variable "nic_names" {
   type = map(object({
     name                = string
@@ -39,3 +21,25 @@ variable "key_vault_vm_access" {
     vm_key        = string
   }))
 }
+
+
+variable "linux_vm_name" {
+  type = map(object({
+    name                            = string
+    resource_group_name             = string
+    location                        = string
+    vm_size                         = string
+    admin_username                  = string
+    key_vault_key                   = string
+    disable_password_authentication = bool
+    image_publisher                 = string
+    image_offer                     = string
+    image_sku                       = string
+    image_version                   = string
+    cache                           = string
+    storage_account_type            = string
+    secret_name                     = string
+    password_length                 = number
+  }))
+}
+

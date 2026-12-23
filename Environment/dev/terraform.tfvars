@@ -84,23 +84,24 @@ nsg_security_rules = {
   }
 }
 
-# Key Vault example: replace the placeholders, then uncomment both blocks.
-# keyvault_names = {
-#   app = {
-#     name                = "REPLACE_WITH_GLOBALLY_UNIQUE_VAULT_NAME"
-#     location            = "centralindia"
-#     resource_group_name = "dev-rg"
-#     tenant_id           = "REPLACE_WITH_AZURE_TENANT_ID"
-#     sku_name            = "standard"
-#   }
-# }
-#
-# key_vault_vm_access = {
-#   app_vm = {
-#     key_vault_key = "app"
-#     vm_key        = "nic1"
-#   }
-# }
+Key Vault example: replace the placeholders, then uncomment both blocks.
+
+keyvault_names = {
+  app = {
+    name                = "REPLACE_WITH_GLOBALLY_UNIQUE_VAULT_NAME"
+    location            = "centralindia"
+    resource_group_name = "dev-rg"
+    tenant_id           = "REPLACE_WITH_AZURE_TENANT_ID"
+    sku_name            = "standard"
+  }
+}
+
+key_vault_vm_access = {
+  app_vm = {
+    key_vault_key = "app"
+    vm_key        = "nic1"
+  }
+}
 
 virtual_linux_machine_names = {
   "nic1" = {
@@ -109,7 +110,6 @@ virtual_linux_machine_names = {
     resource_group_name             = "dev-rg"
     vm_size                         = "Standard_B2ats_v2"
     admin_username                  = "azureuser"
-    admin_password                  = "P@ssw0rd1234!"
     disable_password_authentication = false
     image_publisher                 = "Canonical"
     image_offer                     = "0001-com-ubuntu-server-jammy"
@@ -117,5 +117,7 @@ virtual_linux_machine_names = {
     image_version                   = "latest"
     cache                           = "ReadWrite"
     storage_account_type            = "Standard_LRS"
+    secret_name                     = "linuxvm1-secret"
+    password_length                 = 12
   }
 }
