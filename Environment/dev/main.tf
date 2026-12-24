@@ -41,7 +41,7 @@ module "nic" {
 }
 
 module "keyvault" {
-  depends_on = [ var.rg_names ]
+  depends_on = [ module.resource_group]
   source         = "../../Modules/azurerm_keyvault"
   keyvault_names = var.keyvault_names
 }

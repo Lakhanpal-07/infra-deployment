@@ -17,4 +17,4 @@ crash.log
 *.tfstate.*
 *.tfvars
 *.tfvars.json
-* terraform.tfvars
+* terraform.tfvars/nextops-dashboard/
